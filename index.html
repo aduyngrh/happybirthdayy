@@ -1,95 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HAPPY BIRTHDAY</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/login.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
-        integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="icon" type="image/x-icon" href="assets/aray.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Aray — Scrapbook Ulang Tahun</title>
+<link rel="stylesheet" href="css/scrapbook.css">
+<script src="scrapbook.js" defer></script>
 </head>
-
 <body>
-    <div class="animated-bg"></div>
-    <div class="particles"></div>
-    <div class="login-container">
-        <h2>Loginkeun😁</h2>
-        <hr>
-        <form id="loginForm" class="login">
-            <div class="mb-4">
-                <label for="username" class="form-label">username</label>
-                <input type="text" class="form-control" id="username" placeholder="Masukan Username ..." required>
+<header class="top"><span>✦ &nbsp; EDISI ULANG TAHUN</span><span>UNTUK ARAY ♡</span></header>
+<main>
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+        <div class="envelope" aria-hidden="true"><span>♥</span></div>
+        <p class="label">SURAT KECIL • KHUSUS BUAT KAMU</p>
+        <h1 id="intro-title">Untuk Aray<span>.</span></h1>
+        <p>Ada beberapa kenangan kocak dan satu pesan yang nunggu dibuka.</p>
+        <button class="primary" id="open" type="button">Buka Kejutan <span aria-hidden="true">✦</span></button>
+    </section>
+    <div id="scrapbook" hidden>
+        <section class="hero" aria-labelledby="birthday">
+            <div><p class="label">HARI INI PUNYAMU ✦</p><h1 id="birthday" tabindex="-1">Happy Birthday,<br><em>Aray!</em></h1><p>Semoga yang disemogakan tersemoga ya, Rayy. Aamiin! 🎈</p><a class="primary" href="#kenangan">Lihat Kenangan ↓</a></div>
+            <figure class="polaroid"><img src="assets/aray.jpg" alt="Foto Aray"><figcaption>Si paling ulang tahun ♡</figcaption></figure>
+        </section>
+        <section class="memories" id="kenangan" aria-labelledby="memory-title">
+            <p class="label">01 / ALBUM KENANGAN</p><h2 id="memory-title">Book History Ceritanya</h2>
+            <div class="book" aria-labelledby="page-title">
+                <div id="page-media"></div>
+                <div class="chapter"><p class="label" id="page-count" aria-live="polite"></p><progress id="book-progress" max="7" value="1" aria-label="Progres buku kenangan"></progress><h3 id="page-title"></h3><p id="page-text"></p><button type="button" class="primary" id="letter-button" aria-expanded="false" aria-controls="letter" hidden>Buka Pesan Terakhir 💌</button>
+                <div id="letter" class="letter" tabindex="-1" hidden><strong>Rayy, selamat ulang tahun!</strong><p>Semoga makin banyak hal baik yang datang, makin sering ketawa sampai capek, dan semoga yang lagi kamu usahain pelan-pelan kesampaian. Makasih udah jadi sumber cerita random yang seru buat dikenang. God bless you! ♡</p></div></div>
             </div>
-            <div class="mb-4">
-                <label for="password" class="form-label">password</label>
-                <input type="password" class="form-control" id="password" placeholder="Masukan Password ..." required>
-            </div>
-            <button type="submit" class="button">Login</button>
-
-            <p>note : username dan passwordnya pake nama lu sendiri rayy
-                pake huruf kapital di awalan kata jangan lupa spasi🙌
-            </p>
-
-        </form>
+            <div class="controls"><button type="button" id="prev">← Sebelumnya</button><button type="button" id="next">Selanjutnya →</button></div>
+        </section>
+        <section class="gallery" aria-labelledby="gallery-title"><p class="label">02 / POTONGAN KENANGAN</p><h2 id="gallery-title">Dari album foto</h2><div class="photos">
+            <figure class="polaroid"><img src="assets/cupray.jpg" alt="Cupray" loading="lazy"><figcaption>Cupray bersejarah</figcaption></figure>
+            <figure class="polaroid"><img src="assets/glowfish.jpg" alt="Glowfish" loading="lazy"><figcaption>Temannya Cupray</figcaption></figure>
+            <figure class="polaroid"><img src="assets/otatray.jpg" alt="Foto tato Jarjit" loading="lazy"><figcaption>Ada ranting, ada kayu…</figcaption></figure>
+        </div></section>
+        <footer>Dibuat khusus buat Aray &nbsp; ♡</footer>
     </div>
-
-    <script>
-        document.getElementById("loginForm").addEventListener("submit", function (event) {
-            event.preventDefault();
-            var username = document.getElementById("username").value;
-            var password = document.getElementById("password").value;
-
-            if (username === "Tiara Aliciano" && password === "Tiara Aliciano") {
-                gsap.to("body", {
-                    opacity: 0,
-                    duration: 1,
-                    onComplete: function () {
-                        window.location.href = "homepage.html";
-                    }
-                });
-            } else {
-                alert("Username/Password tidak cocok!");
-            }
-        });
-
-        document.addEventListener("DOMContentLoaded", function () {
-            const particleContainer = document.querySelector(".particles");
-
-            function createParticle() {
-                const particle = document.createElement("div");
-                particle.classList.add("particle");
-
-                // Random size
-                let size = Math.random() * 8 + 5;
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-
-                // Random position
-                particle.style.left = `${Math.random() * 100}vw`;
-
-                // Random animation duration
-                let duration = Math.random() * 5 + 3;
-                particle.style.animationDuration = `${duration}s`;
-
-                particleContainer.appendChild(particle);
-
-                // Hapus partikel setelah animasi selesai
-                setTimeout(() => {
-                    particle.remove();
-                }, duration * 1000);
-            }
-
-            // Tambahkan partikel setiap 300ms
-            setInterval(createParticle, 300);
-        });
-    </script>
+</main>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
 </body>
-
 </html>
